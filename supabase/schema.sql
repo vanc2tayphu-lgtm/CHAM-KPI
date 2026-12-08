@@ -129,6 +129,11 @@ ALTER TABLE public.kpi_evaluations ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.task_declarations ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.appeals ENABLE ROW LEVEL SECURITY;
 
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT ALL ON ALL TABLES IN SCHEMA public TO authenticated;
+GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO authenticated;
+GRANT SELECT ON public.departments, public.evaluation_periods TO anon;
+
 -- Policies: Cho phép người dùng đã đăng nhập đọc dữ liệu công khai của trường
 CREATE POLICY "Authenticated read departments" ON public.departments
   FOR SELECT TO authenticated USING (true);
